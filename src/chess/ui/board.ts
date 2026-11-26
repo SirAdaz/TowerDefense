@@ -2,6 +2,7 @@ import { Chess } from "chess.js";
 import type { Square } from "chess.js";
 import { FILES, squareAt, squareLabel } from "../game/notation.ts";
 import type { PlayerColor } from "../game/types.ts";
+import { attachAnnotations } from "./boardAnnotations.ts";
 import { attachBoardInput } from "./boardInput.ts";
 import { createArrowLayer, drawArrows } from "./boardOverlay.ts";
 import type { BoardArrow, BoardBadge } from "./boardOverlay.ts";
@@ -145,6 +146,8 @@ function shakeBoard(root: HTMLElement): void {
  */
 export function createBoard(options: BoardOptions): BoardView {
   const buttons = createSquares(options.root);
+  // Calque du joueur sous celui du moteur ; sa barre suit le plateau (ou la rangée plateau + barre d'évaluation).
+  const annotations = attachAnnotations(options.root, options.root.closest<HTMLElement>(".review-board-row") ?? options.root);
   const arrowLayer = createArrowLayer(options.root);
   options.root.addEventListener("animationend", () => {
     options.root.classList.remove("is-shaking");
@@ -185,6 +188,10 @@ export function createBoard(options: BoardOptions): BoardView {
 
   attachBoardInput(options.root, {
     press: (square) => {
+      if (annotations.handlePress(square)) {
+        select(null);
+        return false;
+      }
       if (state.position.isPickingSquare === true) {
         options.onSquare?.(square);
         return false;
@@ -208,6 +215,7 @@ export function createBoard(options: BoardOptions): BoardView {
     show: (position) => {
       state.position = position;
       state.chess = new Chess(position.fen);
+      annotations.setPosition(position.fen, position.orientation);
       drawArrows(arrowLayer, position.arrows ?? [], position.orientation, position.badge ?? null);
       options.root.classList.toggle("is-picking", position.isPickingSquare === true);
       select(null);
