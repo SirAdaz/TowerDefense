@@ -42,6 +42,14 @@ Source de vérité des chiffres : les constantes de `src/chess/game/` et de `src
 - Indice : la case de la pièce à jouer est entourée et le reste jusqu'à la fin du problème. Solution : le coup est joué et dessiné en flèche verte. Le texte à droite ne fait que compléter.
 - Flèches (`arrow.ts`) : forme pleine de 7 points, contour sombre ; verte pour le meilleur coup, rouge en pointillés pour le coup de la partie.
 
+## Annoter le plateau (`annotations.ts`, `boardAnnotations.ts`)
+
+- Sur tous les plateaux (problèmes, Convertir, Menace, répertoire, revue, et leurs explorations) : cases surlignées (anneau) et flèches du joueur, pour réfléchir. Jamais gardées.
+- Souris : clic droit sur une case = surlignage ; clic droit glissé = flèche. Rouge par défaut, Maj vert, Alt bleu, Ctrl (ou Cmd) jaune. Refaire la même annotation l'efface ; à la même place dans une autre couleur, elle change de couleur. Clic gauche sur le plateau ou coup joué (les pièces bougent) : tout s'efface. Pas de menu contextuel du navigateur sur le plateau.
+- Doigt : bouton « Annoter » sous le plateau (`aria-pressed`), choix de la couleur ; une case touchée puis la même = surlignage, puis une autre = flèche. Pendant ce mode, les pièces ne bougent pas. Bouton « Effacer les annotations ».
+- Clavier : touche A sur la case qui a le focus (Maj, Alt, Ctrl pour la couleur) ; en mode « Annoter », Entrée sur deux cases fait une flèche. Chaque changement est annoncé discrètement (`aria-live`).
+- Distinctes du moteur : translucides et sans contour, sous ses flèches (pleines, contour sombre) ; une phrase sous le plateau le dit. Le clic droit ne lance jamais le glisser-déposer des pièces.
+
 ## Sons (`sounds.ts`)
 
 - Un son par coup : échec (mat compris), sinon promotion, roque, prise (en passant comprise), déplacement. Plus l'erreur et la réussite d'un problème.
