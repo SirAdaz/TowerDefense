@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Tower defense simple dans le navigateur : un chemin, une tourelle, des vagues sans fin.",
   "engines": {
-    "node": ">=24"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "dev": "vite",
