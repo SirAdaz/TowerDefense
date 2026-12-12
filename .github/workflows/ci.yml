@@ -28,7 +28,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26.15.0"
           cache: npm
 
       - run: npm ci
@@ -59,7 +59,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26.15.0"
 
       - name: npm audit (dépendances de prod, high+)
         run: npm audit --omit=dev --audit-level=high
