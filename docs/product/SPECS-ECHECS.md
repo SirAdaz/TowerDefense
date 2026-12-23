@@ -2,6 +2,18 @@
 
 Source de vérité des chiffres : les constantes de `src/chess/game/` et de `src/chess/data/analyser.ts`. Tout changement se fait là, ici, et dans le test concerné.
 
+## Rangement de la page (`pageViews.ts`, `pageNav.ts`)
+
+- En haut, toujours visible : le compte, « Analyser mes nouvelles parties » et l'avancement de l'analyse.
+- Trois onglets : « S'entraîner », « Mes parties », « Bilan ». Sous « S'entraîner », quatre exercices (Problèmes, Convertir, Menace, Ouvertures) avec leur nombre à faire aujourd'hui. Une seule vue affichée à la fois.
+- Les onglets sont des liens : l'adresse garde la vue (`#problemes`, `#convertir`, `#menace`, `#ouvertures`, `#parties`, `#bilan`), donc « précédent » et un rechargement y ramènent. Adresse inconnue : problèmes. Sans partie analysée, pas d'onglets.
+- « Thèmes ratés » et « Là où vous sortez de la route » sont repliés sous leur exercice.
+
+## Liste des parties (`gameFilter.ts`)
+
+- 10 parties par page (`GAMES_PER_PAGE`), les plus récentes d'abord. Filtres cumulables : résultat, cadence, couleur, nom de l'adversaire (une partie dont le PGN n'est pas gardé n'a pas de nom, donc n'est pas trouvée par cette recherche). Changer un filtre ramène à la page 1.
+- Quitter une partie ramène à la même page, avec les mêmes filtres, sur la partie quittée. Les filtres ne sont pas gardés au rechargement.
+
 ## Parties lues
 
 - API publique de chess.com : liste des archives du joueur, puis les archives mensuelles, de la plus récente à la plus ancienne, trois mois au plus (`MAX_ARCHIVE_MONTHS`), une requête à la fois.

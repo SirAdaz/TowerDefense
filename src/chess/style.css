@@ -78,7 +78,8 @@ a {
 
 .topbar {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
   margin-bottom: 20px;
 }
 
@@ -546,7 +547,9 @@ progress::-moz-progress-bar {
 }
 
 .sound-toggle {
-  margin-left: auto;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
   font-size: 0.9rem;
 }
 
@@ -1397,4 +1400,198 @@ progress::-moz-progress-bar {
   flex-basis: 100%;
   margin: 0;
   font-size: 0.85rem;
+}
+
+/* Onglets : la rubrique en grand, l'exercice en dessous. La vue ouverte est soulignée, pas seulement colorée. */
+.account-panel {
+  padding-block: 12px;
+}
+
+.page-nav,
+.drill-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.page-nav {
+  border-bottom: 1px solid var(--line);
+}
+
+.page-nav a,
+.drill-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-nav a {
+  padding: 8px 16px;
+  border-bottom: 3px solid transparent;
+  font-size: 1.05rem;
+}
+
+.drill-nav {
+  flex-wrap: wrap;
+}
+
+.drill-nav a {
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.page-nav a:hover,
+.drill-nav a:hover {
+  color: var(--ink);
+}
+
+.page-nav a[aria-current],
+.drill-nav a[aria-current] {
+  border-bottom-color: var(--brass);
+  color: var(--ink);
+}
+
+.drill-nav a[aria-current] {
+  border-color: var(--brass);
+  box-shadow: inset 0 -3px 0 var(--brass);
+}
+
+.due {
+  min-width: 1.8em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--felt);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.fold summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+
+.fold summary h3 {
+  display: inline;
+  font-size: 1rem;
+}
+
+.fold[open] {
+  display: grid;
+  gap: 10px;
+}
+
+/* Liste des parties : filtres, puis 10 parties au plus. */
+#game-picker {
+  display: grid;
+  gap: 12px;
+}
+
+.game-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.filter-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.filter-field select,
+.filter-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--felt);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.game-list-head,
+.game-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.game-item {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 519px) {
+  .page-nav a {
+    flex: 1 1 auto;
+    padding-inline: 6px;
+    font-size: 1rem;
+  }
+
+  .drill-nav a {
+    flex: 1 1 40%;
+  }
+}
+
+@media (min-width: 760px) {
+  .game-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .game-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Joueur connu : en-tête sur une ligne, pour que le plateau entier tienne à l'écran. */
+.page:has(.page-nav:not([hidden])) .tagline {
+  display: none;
+}
+
+.page:has(.page-nav:not([hidden])) .topbar {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.page:has(.page-nav:not([hidden])) .topbar h1 {
+  font-size: 1.5rem;
+}
+
+.page:has(.page-nav:not([hidden])) .sound-toggle {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.page:has(.page-nav:not([hidden])) {
+  padding-top: 12px;
+}
+
+@media (min-width: 760px) {
+  .page:has(.page-nav:not([hidden])) main {
+    gap: 12px;
+  }
+
+  .trainer .board-wrap {
+    width: 100%;
+    max-width: clamp(320px, 100dvh - 350px, 560px);
+  }
+
+  .trainer {
+    grid-template-columns: minmax(0, clamp(320px, 100dvh - 350px, 560px)) minmax(220px, 1fr);
+  }
 }

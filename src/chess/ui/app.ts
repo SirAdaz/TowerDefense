@@ -14,6 +14,8 @@ import { createDrillViews } from "./drillViews.ts";
 import type { DrillViews } from "./drillViews.ts";
 import { countSolved, forgetUsername, loadUsername, saveSolvedCount, saveUsername } from "../game/summary.ts";
 import { describeRemaining, pluralize } from "./format.ts";
+import { createPageNav } from "./pageNav.ts";
+import type { PageNav } from "./pageNav.ts";
 import { createPuzzleView } from "./puzzleView.ts";
 import type { PuzzleView } from "./puzzleView.ts";
 import { createReportView } from "./reportView.ts";
@@ -49,6 +51,7 @@ interface App {
   readonly themeView: ThemeView;
   readonly reviewView: ReviewView;
   readonly drillViews: DrillViews;
+  readonly pageNav: PageNav;
   username: string | null;
   /** Présent pendant une analyse : sert à l'annuler, et à refuser d'en lancer deux. */
   abortController: AbortController | null;
@@ -87,7 +90,8 @@ async function refreshPuzzles(app: App): Promise<void> {
   const drillReviews = app.username === null ? [] : await app.store.listDrillReviews(app.username);
   app.reportView.setGames(games);
   app.reviewView.setGames(games);
-  app.drillViews.setData(games, puzzles, drillReviews);
+  app.pageNav.setDueCounts(app.drillViews.setData(games, puzzles, drillReviews));
+  app.pageNav.setHasGames(games.some((game) => game.moves.length > 0));
   if (app.username !== null) {
     saveSolvedCount(app.keyValueStore, countSolved(puzzles));
   }
@@ -227,6 +231,7 @@ export function startApp(keyValueStore: KeyValueStore, store: ChessStore): void 
     store,
     username: loadUsername(keyValueStore),
     abortController: null,
+    pageNav: createPageNav(),
     reportView: createReportView(),
     puzzleView: createPuzzleView({
       now: () => Date.now(),

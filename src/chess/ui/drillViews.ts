@@ -4,7 +4,9 @@ import type { ExploreEngine } from "../data/exploreEngine.ts";
 import type { ChessStore } from "../data/store.ts";
 import { selectConversionDrills } from "../game/conversion.ts";
 import { selectDefenseDrills } from "../game/defense.ts";
+import type { DrillView } from "../game/pageViews.ts";
 import { selectRepertoire } from "../game/repertoire.ts";
+import { selectSession } from "../game/schedule.ts";
 import type { AnalysedGame, DrillReview, Puzzle } from "../game/types.ts";
 import { createConvertView } from "./convertView.ts";
 import { createDefendView } from "./defendView.ts";
@@ -23,8 +25,8 @@ export interface DrillViewsOptions {
 }
 
 export interface DrillViews {
-  /** Reconstruit les exercices (avantage à convertir, menace à voir, répertoire) à partir des données du joueur. */
-  setData(games: readonly AnalysedGame[], puzzles: readonly Puzzle[], reviews: readonly DrillReview[]): void;
+  /** Reconstruit les exercices (avantage à convertir, menace à voir, répertoire) à partir des données du joueur ; renvoie ce qui reste à faire. */
+  setData(games: readonly AnalysedGame[], puzzles: readonly Puzzle[], reviews: readonly DrillReview[]): Readonly<Record<DrillView, number>>;
 }
 
 /** Les entraîneurs tirés des parties autres que les problèmes, avec leur bloc « relire ces parties ». */
@@ -53,6 +55,12 @@ export function createDrillViews(options: DrillViewsOptions): DrillViews {
       const repertoire = selectRepertoire(games, reviews);
       repertoireView.setData(repertoire.routes, repertoire.drills, games.length > 0);
       repertoirePrepare.setGames(repertoire.gamesToPrepare);
+      return {
+        problemes: selectSession(puzzles, now()).length,
+        convertir: selectSession(conversion.drills, now()).length,
+        menace: selectSession(defense.drills, now()).length,
+        ouvertures: selectSession(repertoire.drills, now()).length,
+      };
     },
   };
 }
