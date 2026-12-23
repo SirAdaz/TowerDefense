@@ -14,472 +14,12 @@
         <a class="back-link" href="/">← Jeux</a>
         <h1>Échecs</h1>
         <p class="tagline">Vos gaffes en partie deviennent vos problèmes.</p>
+        <button id="sound-toggle" type="button" class="btn sound-toggle">Couper le son</button>
       </header>
 
       <main>
-        <section class="panel" aria-labelledby="puzzles-title">
-          <div class="panel-head">
-            <h2 id="puzzles-title">Problèmes</h2>
-            <p id="puzzle-counts" class="counts"></p>
-            <button id="sound-toggle" type="button" class="btn sound-toggle">Couper le son</button>
-          </div>
-
-          <div id="themes-filter" class="filter-note" hidden>
-            <p id="themes-filter-text"></p>
-            <button id="themes-clear" type="button" class="btn">Revenir à tous les problèmes</button>
-          </div>
-
-          <p id="puzzle-empty" class="empty"></p>
-
-          <div id="trainer" class="trainer" hidden>
-            <div class="board-wrap">
-              <div id="board" class="board" role="group" aria-label="Échiquier" aria-describedby="board-help"></div>
-              <div id="explore-panel" class="explore-panel" hidden>
-                <p id="explore-mode" class="hint"></p>
-                <div class="explore-nav">
-                  <button id="explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
-                  <button id="explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
-                </div>
-                <p id="explore-step" aria-live="polite"></p>
-                <div class="eval-bar" aria-hidden="true"><div id="explore-eval-fill" class="eval-fill"></div></div>
-                <p id="explore-eval" aria-live="polite"></p>
-              </div>
-              <p id="board-help" class="sr-only">
-                Glissez une pièce, ou choisissez-la puis sa case d'arrivée. Au clavier : flèches pour changer de case, Entrée pour
-                choisir.
-              </p>
-            </div>
-
-            <div class="trainer-side">
-              <p id="puzzle-prompt" class="prompt"></p>
-              <p id="puzzle-origin" class="hint"></p>
-              <p id="puzzle-feedback" class="feedback" role="status" aria-live="polite"></p>
-              <div class="actions">
-                <button id="hint" type="button" class="btn">Indice</button>
-                <button id="solution" type="button" class="btn">Voir la solution</button>
-                <button id="next" type="button" class="btn btn-primary" hidden>Problème suivant</button>
-              </div>
-              <div id="puzzle-debrief" class="debrief" hidden>
-                <p id="puzzle-played"></p>
-                <p id="puzzle-line"></p>
-                <p id="puzzle-schedule" class="hint"></p>
-                <p><a id="puzzle-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
-
-                <div class="explore" role="group" aria-labelledby="explore-title">
-                  <h3 id="explore-title">Comprendre la position</h3>
-                  <div class="actions">
-                    <button id="explore-continue" type="button" class="btn">Continuer à jouer</button>
-                    <button id="explore-line" type="button" class="btn">Voir la suite</button>
-                    <button id="explore-game" type="button" class="btn">Rejouer votre coup</button>
-                    <button id="explore-reset" type="button" class="btn">Revenir à la position du problème</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="themes" class="report-block" hidden>
-            <h3 id="themes-title">Thèmes ratés en partie</h3>
-            <ul id="themes-list" class="theme-list" aria-labelledby="themes-title"></ul>
-            <p class="hint">
-              Chaque problème est une occasion ratée en partie. Le thème est lu automatiquement sur la suite du moteur ; quand rien
-              n'est sûr, le problème est rangé dans « Autre ».
-            </p>
-          </div>
-        </section>
-
-        <section id="convert" class="panel" aria-labelledby="convert-title" hidden>
-          <div class="panel-head">
-            <h2 id="convert-title">Convertir un avantage</h2>
-            <p id="convert-counts" class="counts"></p>
-            <div class="level-field">
-              <label for="convert-level">Adversaire</label>
-              <select id="convert-level"></select>
-            </div>
-          </div>
-          <p class="hint">
-            Vous gagniez, puis une gaffe a tout gâché. Rejouez la position jusqu'au bout contre le moteur : mat, abandon du
-            moteur (+10), ou encore au moins +1,5 après 10 coups. Sous +1, c'est raté.
-          </p>
-
-          <div id="convert-prepare" class="prepare" hidden>
-            <p id="convert-prepare-text"></p>
-            <div class="actions">
-              <button id="convert-prepare-start" type="button" class="btn">Relire ces parties</button>
-            </div>
-            <div id="convert-prepare-progress" class="progress" hidden>
-              <label for="convert-prepare-bar" id="convert-prepare-label">Relecture des parties</label>
-              <progress id="convert-prepare-bar" max="1" value="0"></progress>
-              <button id="convert-prepare-cancel" type="button" class="btn">Annuler</button>
-            </div>
-            <p id="convert-prepare-status" class="status" role="status" aria-live="polite"></p>
-          </div>
-
-          <p id="convert-empty" class="empty"></p>
-
-          <div id="convert-trainer" class="trainer" hidden>
-            <div class="board-wrap">
-              <div id="convert-board" class="board" role="group" aria-label="Échiquier de la position à convertir" aria-describedby="convert-board-help"></div>
-              <div id="convert-explore-panel" class="explore-panel" hidden>
-                <p id="convert-explore-mode" class="hint"></p>
-                <div class="explore-nav">
-                  <button id="convert-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
-                  <button id="convert-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
-                </div>
-                <p id="convert-explore-step" aria-live="polite"></p>
-                <div class="eval-bar" aria-hidden="true"><div id="convert-explore-eval-fill" class="eval-fill"></div></div>
-                <p id="convert-explore-eval" aria-live="polite"></p>
-              </div>
-              <p id="convert-board-help" class="sr-only">
-                Glissez une pièce, ou choisissez-la puis sa case d'arrivée. Au clavier : flèches pour changer de case, Entrée pour
-                choisir. Le moteur répond pour l'adversaire.
-              </p>
-            </div>
-
-            <div class="trainer-side">
-              <p id="convert-prompt" class="prompt"></p>
-              <p id="convert-origin" class="hint"></p>
-              <p id="convert-step" class="hint"></p>
-              <div class="eval-bar" aria-hidden="true"><div id="convert-eval-fill" class="eval-fill"></div></div>
-              <p id="convert-eval" aria-live="polite"></p>
-              <p id="convert-feedback" class="feedback" role="status" aria-live="polite"></p>
-              <div class="actions">
-                <button id="convert-hint" type="button" class="btn">Indice</button>
-                <button id="convert-resign" type="button" class="btn">Abandonner</button>
-                <button id="convert-next" type="button" class="btn btn-primary" hidden>Exercice suivant</button>
-              </div>
-              <div id="convert-debrief" class="debrief" hidden>
-                <p id="convert-played"></p>
-                <p id="convert-schedule" class="hint"></p>
-                <p><a id="convert-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
-
-                <div class="explore" role="group" aria-labelledby="convert-explore-title">
-                  <h3 id="convert-explore-title">Comprendre la position</h3>
-                  <div class="actions">
-                    <button id="convert-explore-game" type="button" class="btn">Rejouer votre coup de la partie</button>
-                    <button id="convert-explore-reset" type="button" class="btn">Rejouer depuis le départ</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="defend" class="panel" aria-labelledby="defend-title" hidden>
-          <div class="panel-head">
-            <h2 id="defend-title">Voir la menace</h2>
-            <p id="defend-counts" class="counts"></p>
-          </div>
-          <p class="hint">
-            Avant ces gaffes, l'adversaire menaçait déjà de gagner une pièce ou de mater. D'abord, désignez la pièce qui menace ou
-            ce qu'elle menace ; puis jouez une parade : tout coup qui garde la position convient.
-          </p>
-
-          <div id="defend-prepare" class="prepare" hidden>
-            <p id="defend-prepare-text"></p>
-            <div class="actions">
-              <button id="defend-prepare-start" type="button" class="btn">Relire ces parties</button>
-            </div>
-            <div id="defend-prepare-progress" class="progress" hidden>
-              <label for="defend-prepare-bar" id="defend-prepare-label">Relecture des parties</label>
-              <progress id="defend-prepare-bar" max="1" value="0"></progress>
-              <button id="defend-prepare-cancel" type="button" class="btn">Annuler</button>
-            </div>
-            <p id="defend-prepare-status" class="status" role="status" aria-live="polite"></p>
-          </div>
-
-          <p id="defend-empty" class="empty"></p>
-
-          <div id="defend-trainer" class="trainer" hidden>
-            <div class="board-wrap">
-              <div id="defend-board" class="board" role="group" aria-label="Échiquier de la menace" aria-describedby="defend-board-help"></div>
-              <div id="defend-explore-panel" class="explore-panel" hidden>
-                <p id="defend-explore-mode" class="hint"></p>
-                <div class="explore-nav">
-                  <button id="defend-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
-                  <button id="defend-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
-                </div>
-                <p id="defend-explore-step" aria-live="polite"></p>
-                <div class="eval-bar" aria-hidden="true"><div id="defend-explore-eval-fill" class="eval-fill"></div></div>
-                <p id="defend-explore-eval" aria-live="polite"></p>
-              </div>
-              <p id="defend-board-help" class="sr-only"></p>
-            </div>
-
-            <div class="trainer-side">
-              <p id="defend-prompt" class="prompt"></p>
-              <p id="defend-origin" class="hint"></p>
-              <p id="defend-feedback" class="feedback" role="status" aria-live="polite"></p>
-              <div class="actions">
-                <button id="defend-reveal" type="button" class="btn">Voir la menace</button>
-                <button id="defend-next" type="button" class="btn btn-primary" hidden>Problème suivant</button>
-              </div>
-              <div id="defend-debrief" class="debrief" hidden>
-                <p id="defend-played"></p>
-                <p id="defend-schedule" class="hint"></p>
-                <p><a id="defend-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
-
-                <div class="explore" role="group" aria-labelledby="defend-explore-title">
-                  <h3 id="defend-explore-title">Comprendre la position</h3>
-                  <div class="actions">
-                    <button id="defend-explore-continue" type="button" class="btn">Continuer à jouer</button>
-                    <button id="defend-explore-game" type="button" class="btn">Rejouer votre coup</button>
-                    <button id="defend-explore-reset" type="button" class="btn">Revenir à la position</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="repertoire" class="panel" aria-labelledby="repertoire-title" hidden>
-          <div class="panel-head">
-            <h2 id="repertoire-title">Votre répertoire</h2>
-            <p id="repertoire-counts" class="counts"></p>
-          </div>
-          <p class="hint">
-            Dans vos ouvertures les plus jouées, la première position où vous quittez le bon chemin : votre premier coup imprécis
-            avant le 13e coup. Jouez le bon coup : celui du moteur, ou un coup qui se vaut.
-          </p>
-
-          <div id="repertoire-prepare" class="prepare" hidden>
-            <p id="repertoire-prepare-text"></p>
-            <div class="actions">
-              <button id="repertoire-prepare-start" type="button" class="btn">Relire ces parties</button>
-            </div>
-            <div id="repertoire-prepare-progress" class="progress" hidden>
-              <label for="repertoire-prepare-bar" id="repertoire-prepare-label">Relecture des parties</label>
-              <progress id="repertoire-prepare-bar" max="1" value="0"></progress>
-              <button id="repertoire-prepare-cancel" type="button" class="btn">Annuler</button>
-            </div>
-            <p id="repertoire-prepare-status" class="status" role="status" aria-live="polite"></p>
-          </div>
-
-          <div id="repertoire-filter" class="filter-note" hidden>
-            <p id="repertoire-filter-text"></p>
-            <button id="repertoire-clear" type="button" class="btn">Revenir à toutes les ouvertures</button>
-          </div>
-
-          <p id="repertoire-empty" class="empty"></p>
-
-          <div id="repertoire-trainer" class="trainer" hidden>
-            <div class="board-wrap">
-              <div id="repertoire-board" class="board" role="group" aria-label="Échiquier de l'ouverture" aria-describedby="repertoire-board-help"></div>
-              <div id="repertoire-explore-panel" class="explore-panel" hidden>
-                <p id="repertoire-explore-mode" class="hint"></p>
-                <div class="explore-nav">
-                  <button id="repertoire-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
-                  <button id="repertoire-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
-                </div>
-                <p id="repertoire-explore-step" aria-live="polite"></p>
-                <div class="eval-bar" aria-hidden="true"><div id="repertoire-explore-eval-fill" class="eval-fill"></div></div>
-                <p id="repertoire-explore-eval" aria-live="polite"></p>
-              </div>
-              <p id="repertoire-board-help" class="sr-only">
-                Glissez une pièce, ou choisissez-la puis sa case d'arrivée. Au clavier : flèches pour changer de case, Entrée pour choisir.
-              </p>
-            </div>
-
-            <div class="trainer-side">
-              <p id="repertoire-prompt" class="prompt"></p>
-              <p id="repertoire-origin" class="hint"></p>
-              <p id="repertoire-feedback" class="feedback" role="status" aria-live="polite"></p>
-              <div class="actions">
-                <button id="repertoire-reveal" type="button" class="btn">Voir le bon coup</button>
-                <button id="repertoire-next" type="button" class="btn btn-primary" hidden>Position suivante</button>
-              </div>
-              <div id="repertoire-debrief" class="debrief" hidden>
-                <p id="repertoire-played"></p>
-                <p id="repertoire-schedule" class="hint"></p>
-                <p><a id="repertoire-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
-
-                <div class="explore" role="group" aria-labelledby="repertoire-explore-title">
-                  <h3 id="repertoire-explore-title">Comprendre la position</h3>
-                  <div class="actions">
-                    <button id="repertoire-explore-continue" type="button" class="btn">Continuer à jouer</button>
-                    <button id="repertoire-explore-game" type="button" class="btn">Rejouer votre coup</button>
-                    <button id="repertoire-explore-reset" type="button" class="btn">Revenir à la position</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="repertoire-routes" class="report-block" hidden>
-            <h3 id="repertoire-routes-title">Là où vous sortez de la route</h3>
-            <ul id="repertoire-routes-list" class="theme-list" aria-labelledby="repertoire-routes-title"></ul>
-          </div>
-        </section>
-
-        <section id="report" class="panel" aria-labelledby="report-title" hidden>
-          <div class="panel-head">
-            <h2 id="report-title">Bilan</h2>
-            <div class="tabs" role="group" aria-label="Cadence">
-              <button type="button" class="btn tab" data-time-class="bullet" aria-pressed="false">Bullet</button>
-              <button type="button" class="btn tab" data-time-class="blitz" aria-pressed="false">Blitz</button>
-              <button type="button" class="btn tab" data-time-class="rapid" aria-pressed="false">Rapide</button>
-            </div>
-          </div>
-
-          <p id="report-empty" class="empty" role="status"></p>
-
-          <div id="report-body" class="report" hidden>
-            <dl id="report-stats" class="stats"></dl>
-
-            <div class="report-block">
-              <h3 id="report-progress-title">Progression semaine par semaine</h3>
-              <p id="report-progress-note" class="hint"></p>
-              <div id="report-progress-charts" class="progress-charts" hidden>
-                <figure class="progress-chart">
-                  <figcaption>Précision moyenne</figcaption>
-                  <svg id="report-progress-accuracy" class="week-chart" aria-hidden="true" focusable="false"></svg>
-                </figure>
-                <figure class="progress-chart">
-                  <figcaption>Gaffes par partie</figcaption>
-                  <svg id="report-progress-blunders" class="week-chart" aria-hidden="true" focusable="false"></svg>
-                </figure>
-              </div>
-              <div id="report-progress-table" class="table-scroll" hidden>
-                <table class="openings progress-table" aria-labelledby="report-progress-title">
-                  <thead>
-                    <tr>
-                      <th scope="col">Semaine du</th>
-                      <th scope="col" class="number">Parties</th>
-                      <th scope="col" class="number">Précision</th>
-                      <th scope="col" class="number">Gaffes par partie</th>
-                    </tr>
-                  </thead>
-                  <tbody id="report-progress-rows"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="report-block">
-              <h3>Ouvertures les plus jouées</h3>
-              <table class="openings">
-                <thead>
-                  <tr>
-                    <th scope="col">Ouverture</th>
-                    <th scope="col" class="number">Parties</th>
-                    <th scope="col" class="number">Victoires</th>
-                  </tr>
-                </thead>
-                <tbody id="report-openings"></tbody>
-              </table>
-            </div>
-
-            <div class="report-block">
-              <h3 id="report-lost-title"></h3>
-              <ul id="report-lost" class="phases"></ul>
-            </div>
-
-            <div class="report-block">
-              <h3>Fin de pendule</h3>
-              <p id="report-clock"></p>
-            </div>
-
-            <p class="hint">
-              Chiffres calculés sur vos parties analysées ici, avec un moteur allégé : la précision n'est pas celle affichée par
-              chess.com.
-            </p>
-          </div>
-        </section>
-
-        <section id="games" class="panel" aria-labelledby="games-title" hidden>
-          <h2 id="games-title">Revue de vos parties</h2>
-
-          <div id="game-picker">
-            <p class="hint">Choisissez une partie : chaque coup des deux camps reçoit un avis, avec le coup proposé par le moteur et le temps passé.</p>
-            <ul id="game-list" class="game-list"></ul>
-          </div>
-
-          <div id="review" class="review" hidden>
-            <div class="review-head">
-              <button id="review-back" type="button" class="btn"><span aria-hidden="true">←</span> Toutes les parties</button>
-              <h3 id="review-title"></h3>
-            </div>
-
-            <div id="review-progress" class="progress" hidden>
-              <label for="review-progress-bar" id="review-progress-label">Analyse de la partie</label>
-              <progress id="review-progress-bar" max="1" value="0"></progress>
-              <button id="review-cancel" type="button" class="btn">Annuler</button>
-            </div>
-            <p id="review-status" class="status" role="status" aria-live="polite"></p>
-
-            <div id="review-body" class="review-body" hidden>
-              <table class="review-summary">
-                <caption class="sr-only">Résumé : précision et avis sur les coups de chaque joueur</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Avis</th>
-                    <th scope="col" id="review-white-name" class="number"></th>
-                    <th scope="col" id="review-black-name" class="number"></th>
-                  </tr>
-                </thead>
-                <tbody id="review-summary"></tbody>
-              </table>
-
-              <div class="review-main">
-                <div class="review-board-area">
-                  <div class="board-wrap">
-                    <div class="review-board-row">
-                      <div class="review-evalbar" aria-hidden="true"><div id="review-evalbar-fill" class="review-evalbar-fill"></div></div>
-                      <div id="review-board" class="board" role="group" aria-label="Échiquier de la revue" aria-describedby="review-board-help"></div>
-                    </div>
-                    <div id="review-explore-panel" class="explore-panel" hidden>
-                      <p id="review-explore-mode" class="hint"></p>
-                      <div class="explore-nav">
-                        <button id="review-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
-                        <button id="review-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
-                      </div>
-                      <p id="review-explore-step" aria-live="polite"></p>
-                      <div class="eval-bar" aria-hidden="true"><div id="review-explore-eval-fill" class="eval-fill"></div></div>
-                      <p id="review-explore-eval" aria-live="polite"></p>
-                    </div>
-                    <p id="review-board-help" class="sr-only">
-                      Jouer une pièce sur ce plateau ouvre l'exploration depuis la position affichée. Au clavier : flèches pour changer de
-                      case, Entrée pour choisir.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="review-side">
-                  <p id="review-comment" class="feedback" aria-live="polite"></p>
-                  <div class="review-nav" role="group" aria-label="Se déplacer dans la partie">
-                    <button id="review-first" type="button" class="btn">Début</button>
-                    <button id="review-prev" type="button" class="btn"><span aria-hidden="true">←</span> Précédent</button>
-                    <button id="review-next" type="button" class="btn">Suivant <span aria-hidden="true">→</span></button>
-                    <button id="review-last" type="button" class="btn">Fin</button>
-                  </div>
-                  <div class="actions">
-                    <button id="review-explore" type="button" class="btn">Explorer depuis ce coup</button>
-                    <button id="review-explore-exit" type="button" class="btn" hidden>Revenir à la revue</button>
-                  </div>
-                  <ol id="review-moves" class="review-moves" aria-label="Coups de la partie"></ol>
-                </div>
-              </div>
-
-              <div class="report-block">
-                <h4>Évaluation au fil de la partie</h4>
-                <svg id="review-eval-chart" class="review-chart" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
-                <p class="hint">
-                  Zone claire : chances des blancs. Traits : gaffes, erreurs, occasions manquées et coups brillants. Cliquez pour aller
-                  au coup (la liste des coups fait de même au clavier).
-                </p>
-              </div>
-
-              <div class="report-block">
-                <h4>Temps par coup</h4>
-                <svg id="review-time-chart" class="review-chart time-chart" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
-                <p class="hint">Barres vers le haut : blancs ; vers le bas : noirs. Rouge (barre et colonne teintée) : joué sous 10 s à la pendule. Ambre : coup long.</p>
-                <p id="review-time-text"></p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel" aria-labelledby="account-title">
-          <h2 id="account-title">Vos parties</h2>
+        <section class="panel account-panel" aria-labelledby="account-title">
+          <h2 id="account-title" class="sr-only">Compte et analyse</h2>
 
           <form id="username-form" class="username-form" novalidate>
             <label for="username">Pseudo chess.com</label>
@@ -523,6 +63,528 @@
             Ce navigateur refuse le stockage local (navigation privée ?) : les analyses seront perdues à la fermeture de l'onglet.
           </p>
         </section>
+
+        <nav id="page-nav" class="page-nav" aria-label="Rubriques" hidden>
+          <a id="nav-train" href="#problemes">S'entraîner</a>
+          <a href="#parties" data-view-link="parties">Mes parties</a>
+          <a href="#bilan" data-view-link="bilan">Bilan</a>
+        </nav>
+
+        <nav id="drill-nav" class="drill-nav" aria-label="Exercices" hidden>
+          <a href="#problemes" data-view-link="problemes">Problèmes <span class="due"><span id="due-problemes">0</span><span class="sr-only"> à faire</span></span></a>
+          <a href="#convertir" data-view-link="convertir">Convertir <span class="due"><span id="due-convertir">0</span><span class="sr-only"> à faire</span></span></a>
+          <a href="#menace" data-view-link="menace">Menace <span class="due"><span id="due-menace">0</span><span class="sr-only"> à faire</span></span></a>
+          <a href="#ouvertures" data-view-link="ouvertures">Ouvertures <span class="due"><span id="due-ouvertures">0</span><span class="sr-only"> à faire</span></span></a>
+        </nav>
+
+        <div data-view="problemes">
+          <section class="panel" aria-labelledby="puzzles-title">
+            <div class="panel-head">
+              <h2 id="puzzles-title">Problèmes</h2>
+              <p id="puzzle-counts" class="counts"></p>
+            </div>
+
+            <div id="themes-filter" class="filter-note" hidden>
+              <p id="themes-filter-text"></p>
+              <button id="themes-clear" type="button" class="btn">Revenir à tous les problèmes</button>
+            </div>
+
+            <p id="puzzle-empty" class="empty"></p>
+
+            <div id="trainer" class="trainer" hidden>
+              <div class="board-wrap">
+                <div id="board" class="board" role="group" aria-label="Échiquier" aria-describedby="board-help"></div>
+                <div id="explore-panel" class="explore-panel" hidden>
+                  <p id="explore-mode" class="hint"></p>
+                  <div class="explore-nav">
+                    <button id="explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
+                    <button id="explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
+                  </div>
+                  <p id="explore-step" aria-live="polite"></p>
+                  <div class="eval-bar" aria-hidden="true"><div id="explore-eval-fill" class="eval-fill"></div></div>
+                  <p id="explore-eval" aria-live="polite"></p>
+                </div>
+                <p id="board-help" class="sr-only">
+                  Glissez une pièce, ou choisissez-la puis sa case d'arrivée. Au clavier : flèches pour changer de case, Entrée pour
+                  choisir.
+                </p>
+              </div>
+
+              <div class="trainer-side">
+                <p id="puzzle-prompt" class="prompt"></p>
+                <p id="puzzle-origin" class="hint"></p>
+                <p id="puzzle-feedback" class="feedback" role="status" aria-live="polite"></p>
+                <div class="actions">
+                  <button id="hint" type="button" class="btn">Indice</button>
+                  <button id="solution" type="button" class="btn">Voir la solution</button>
+                  <button id="next" type="button" class="btn btn-primary" hidden>Problème suivant</button>
+                </div>
+                <div id="puzzle-debrief" class="debrief" hidden>
+                  <p id="puzzle-played"></p>
+                  <p id="puzzle-line"></p>
+                  <p id="puzzle-schedule" class="hint"></p>
+                  <p><a id="puzzle-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
+
+                  <div class="explore" role="group" aria-labelledby="explore-title">
+                    <h3 id="explore-title">Comprendre la position</h3>
+                    <div class="actions">
+                      <button id="explore-continue" type="button" class="btn">Continuer à jouer</button>
+                      <button id="explore-line" type="button" class="btn">Voir la suite</button>
+                      <button id="explore-game" type="button" class="btn">Rejouer votre coup</button>
+                      <button id="explore-reset" type="button" class="btn">Revenir à la position du problème</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <details id="themes" class="fold" hidden>
+              <summary><h3 id="themes-title">Thèmes ratés en partie</h3></summary>
+              <ul id="themes-list" class="theme-list" aria-labelledby="themes-title"></ul>
+              <p class="hint">
+                Chaque problème est une occasion ratée en partie. Le thème est lu automatiquement sur la suite du moteur ; quand rien
+                n'est sûr, le problème est rangé dans « Autre ».
+              </p>
+            </details>
+          </section>
+        </div>
+
+        <div data-view="convertir" hidden>
+          <section id="convert" class="panel" aria-labelledby="convert-title" hidden>
+            <div class="panel-head">
+              <h2 id="convert-title">Convertir un avantage</h2>
+              <p id="convert-counts" class="counts"></p>
+              <div class="level-field">
+                <label for="convert-level">Adversaire</label>
+                <select id="convert-level"></select>
+              </div>
+            </div>
+            <p class="hint">
+              Vous gagniez, puis une gaffe a tout gâché. Rejouez la position jusqu'au bout contre le moteur : mat, abandon du
+              moteur (+10), ou encore au moins +1,5 après 10 coups. Sous +1, c'est raté.
+            </p>
+
+            <div id="convert-prepare" class="prepare" hidden>
+              <p id="convert-prepare-text"></p>
+              <div class="actions">
+                <button id="convert-prepare-start" type="button" class="btn">Relire ces parties</button>
+              </div>
+              <div id="convert-prepare-progress" class="progress" hidden>
+                <label for="convert-prepare-bar" id="convert-prepare-label">Relecture des parties</label>
+                <progress id="convert-prepare-bar" max="1" value="0"></progress>
+                <button id="convert-prepare-cancel" type="button" class="btn">Annuler</button>
+              </div>
+              <p id="convert-prepare-status" class="status" role="status" aria-live="polite"></p>
+            </div>
+
+            <p id="convert-empty" class="empty"></p>
+
+            <div id="convert-trainer" class="trainer" hidden>
+              <div class="board-wrap">
+                <div id="convert-board" class="board" role="group" aria-label="Échiquier de la position à convertir" aria-describedby="convert-board-help"></div>
+                <div id="convert-explore-panel" class="explore-panel" hidden>
+                  <p id="convert-explore-mode" class="hint"></p>
+                  <div class="explore-nav">
+                    <button id="convert-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
+                    <button id="convert-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
+                  </div>
+                  <p id="convert-explore-step" aria-live="polite"></p>
+                  <div class="eval-bar" aria-hidden="true"><div id="convert-explore-eval-fill" class="eval-fill"></div></div>
+                  <p id="convert-explore-eval" aria-live="polite"></p>
+                </div>
+                <p id="convert-board-help" class="sr-only">
+                  Glissez une pièce, ou choisissez-la puis sa case d'arrivée. Au clavier : flèches pour changer de case, Entrée pour
+                  choisir. Le moteur répond pour l'adversaire.
+                </p>
+              </div>
+
+              <div class="trainer-side">
+                <p id="convert-prompt" class="prompt"></p>
+                <p id="convert-origin" class="hint"></p>
+                <p id="convert-step" class="hint"></p>
+                <div class="eval-bar" aria-hidden="true"><div id="convert-eval-fill" class="eval-fill"></div></div>
+                <p id="convert-eval" aria-live="polite"></p>
+                <p id="convert-feedback" class="feedback" role="status" aria-live="polite"></p>
+                <div class="actions">
+                  <button id="convert-hint" type="button" class="btn">Indice</button>
+                  <button id="convert-resign" type="button" class="btn">Abandonner</button>
+                  <button id="convert-next" type="button" class="btn btn-primary" hidden>Exercice suivant</button>
+                </div>
+                <div id="convert-debrief" class="debrief" hidden>
+                  <p id="convert-played"></p>
+                  <p id="convert-schedule" class="hint"></p>
+                  <p><a id="convert-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
+
+                  <div class="explore" role="group" aria-labelledby="convert-explore-title">
+                    <h3 id="convert-explore-title">Comprendre la position</h3>
+                    <div class="actions">
+                      <button id="convert-explore-game" type="button" class="btn">Rejouer votre coup de la partie</button>
+                      <button id="convert-explore-reset" type="button" class="btn">Rejouer depuis le départ</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div data-view="menace" hidden>
+          <section id="defend" class="panel" aria-labelledby="defend-title" hidden>
+            <div class="panel-head">
+              <h2 id="defend-title">Voir la menace</h2>
+              <p id="defend-counts" class="counts"></p>
+            </div>
+            <p class="hint">
+              Avant ces gaffes, l'adversaire menaçait déjà de gagner une pièce ou de mater. D'abord, désignez la pièce qui menace ou
+              ce qu'elle menace ; puis jouez une parade : tout coup qui garde la position convient.
+            </p>
+
+            <div id="defend-prepare" class="prepare" hidden>
+              <p id="defend-prepare-text"></p>
+              <div class="actions">
+                <button id="defend-prepare-start" type="button" class="btn">Relire ces parties</button>
+              </div>
+              <div id="defend-prepare-progress" class="progress" hidden>
+                <label for="defend-prepare-bar" id="defend-prepare-label">Relecture des parties</label>
+                <progress id="defend-prepare-bar" max="1" value="0"></progress>
+                <button id="defend-prepare-cancel" type="button" class="btn">Annuler</button>
+              </div>
+              <p id="defend-prepare-status" class="status" role="status" aria-live="polite"></p>
+            </div>
+
+            <p id="defend-empty" class="empty"></p>
+
+            <div id="defend-trainer" class="trainer" hidden>
+              <div class="board-wrap">
+                <div id="defend-board" class="board" role="group" aria-label="Échiquier de la menace" aria-describedby="defend-board-help"></div>
+                <div id="defend-explore-panel" class="explore-panel" hidden>
+                  <p id="defend-explore-mode" class="hint"></p>
+                  <div class="explore-nav">
+                    <button id="defend-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
+                    <button id="defend-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
+                  </div>
+                  <p id="defend-explore-step" aria-live="polite"></p>
+                  <div class="eval-bar" aria-hidden="true"><div id="defend-explore-eval-fill" class="eval-fill"></div></div>
+                  <p id="defend-explore-eval" aria-live="polite"></p>
+                </div>
+                <p id="defend-board-help" class="sr-only"></p>
+              </div>
+
+              <div class="trainer-side">
+                <p id="defend-prompt" class="prompt"></p>
+                <p id="defend-origin" class="hint"></p>
+                <p id="defend-feedback" class="feedback" role="status" aria-live="polite"></p>
+                <div class="actions">
+                  <button id="defend-reveal" type="button" class="btn">Voir la menace</button>
+                  <button id="defend-next" type="button" class="btn btn-primary" hidden>Problème suivant</button>
+                </div>
+                <div id="defend-debrief" class="debrief" hidden>
+                  <p id="defend-played"></p>
+                  <p id="defend-schedule" class="hint"></p>
+                  <p><a id="defend-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
+
+                  <div class="explore" role="group" aria-labelledby="defend-explore-title">
+                    <h3 id="defend-explore-title">Comprendre la position</h3>
+                    <div class="actions">
+                      <button id="defend-explore-continue" type="button" class="btn">Continuer à jouer</button>
+                      <button id="defend-explore-game" type="button" class="btn">Rejouer votre coup</button>
+                      <button id="defend-explore-reset" type="button" class="btn">Revenir à la position</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div data-view="ouvertures" hidden>
+          <section id="repertoire" class="panel" aria-labelledby="repertoire-title" hidden>
+            <div class="panel-head">
+              <h2 id="repertoire-title">Votre répertoire</h2>
+              <p id="repertoire-counts" class="counts"></p>
+            </div>
+            <p class="hint">
+              Dans vos ouvertures les plus jouées, la première position où vous quittez le bon chemin : votre premier coup imprécis
+              avant le 13e coup. Jouez le bon coup : celui du moteur, ou un coup qui se vaut.
+            </p>
+
+            <div id="repertoire-prepare" class="prepare" hidden>
+              <p id="repertoire-prepare-text"></p>
+              <div class="actions">
+                <button id="repertoire-prepare-start" type="button" class="btn">Relire ces parties</button>
+              </div>
+              <div id="repertoire-prepare-progress" class="progress" hidden>
+                <label for="repertoire-prepare-bar" id="repertoire-prepare-label">Relecture des parties</label>
+                <progress id="repertoire-prepare-bar" max="1" value="0"></progress>
+                <button id="repertoire-prepare-cancel" type="button" class="btn">Annuler</button>
+              </div>
+              <p id="repertoire-prepare-status" class="status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="repertoire-filter" class="filter-note" hidden>
+              <p id="repertoire-filter-text"></p>
+              <button id="repertoire-clear" type="button" class="btn">Revenir à toutes les ouvertures</button>
+            </div>
+
+            <p id="repertoire-empty" class="empty"></p>
+
+            <div id="repertoire-trainer" class="trainer" hidden>
+              <div class="board-wrap">
+                <div id="repertoire-board" class="board" role="group" aria-label="Échiquier de l'ouverture" aria-describedby="repertoire-board-help"></div>
+                <div id="repertoire-explore-panel" class="explore-panel" hidden>
+                  <p id="repertoire-explore-mode" class="hint"></p>
+                  <div class="explore-nav">
+                    <button id="repertoire-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
+                    <button id="repertoire-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
+                  </div>
+                  <p id="repertoire-explore-step" aria-live="polite"></p>
+                  <div class="eval-bar" aria-hidden="true"><div id="repertoire-explore-eval-fill" class="eval-fill"></div></div>
+                  <p id="repertoire-explore-eval" aria-live="polite"></p>
+                </div>
+                <p id="repertoire-board-help" class="sr-only">
+                  Glissez une pièce, ou choisissez-la puis sa case d'arrivée. Au clavier : flèches pour changer de case, Entrée pour choisir.
+                </p>
+              </div>
+
+              <div class="trainer-side">
+                <p id="repertoire-prompt" class="prompt"></p>
+                <p id="repertoire-origin" class="hint"></p>
+                <p id="repertoire-feedback" class="feedback" role="status" aria-live="polite"></p>
+                <div class="actions">
+                  <button id="repertoire-reveal" type="button" class="btn">Voir le bon coup</button>
+                  <button id="repertoire-next" type="button" class="btn btn-primary" hidden>Position suivante</button>
+                </div>
+                <div id="repertoire-debrief" class="debrief" hidden>
+                  <p id="repertoire-played"></p>
+                  <p id="repertoire-schedule" class="hint"></p>
+                  <p><a id="repertoire-link" href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">Voir la partie sur chess.com</a></p>
+
+                  <div class="explore" role="group" aria-labelledby="repertoire-explore-title">
+                    <h3 id="repertoire-explore-title">Comprendre la position</h3>
+                    <div class="actions">
+                      <button id="repertoire-explore-continue" type="button" class="btn">Continuer à jouer</button>
+                      <button id="repertoire-explore-game" type="button" class="btn">Rejouer votre coup</button>
+                      <button id="repertoire-explore-reset" type="button" class="btn">Revenir à la position</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <details id="repertoire-routes" class="fold" hidden>
+              <summary><h3 id="repertoire-routes-title">Là où vous sortez de la route</h3></summary>
+              <ul id="repertoire-routes-list" class="theme-list" aria-labelledby="repertoire-routes-title"></ul>
+            </details>
+          </section>
+        </div>
+
+        <div data-view="bilan" hidden>
+          <section id="report" class="panel" aria-labelledby="report-title" hidden>
+            <div class="panel-head">
+              <h2 id="report-title">Bilan</h2>
+              <div class="tabs" role="group" aria-label="Cadence">
+                <button type="button" class="btn tab" data-time-class="bullet" aria-pressed="false">Bullet</button>
+                <button type="button" class="btn tab" data-time-class="blitz" aria-pressed="false">Blitz</button>
+                <button type="button" class="btn tab" data-time-class="rapid" aria-pressed="false">Rapide</button>
+              </div>
+            </div>
+
+            <p id="report-empty" class="empty" role="status"></p>
+
+            <div id="report-body" class="report" hidden>
+              <dl id="report-stats" class="stats"></dl>
+
+              <div class="report-block">
+                <h3 id="report-progress-title">Progression semaine par semaine</h3>
+                <p id="report-progress-note" class="hint"></p>
+                <div id="report-progress-charts" class="progress-charts" hidden>
+                  <figure class="progress-chart">
+                    <figcaption>Précision moyenne</figcaption>
+                    <svg id="report-progress-accuracy" class="week-chart" aria-hidden="true" focusable="false"></svg>
+                  </figure>
+                  <figure class="progress-chart">
+                    <figcaption>Gaffes par partie</figcaption>
+                    <svg id="report-progress-blunders" class="week-chart" aria-hidden="true" focusable="false"></svg>
+                  </figure>
+                </div>
+                <div id="report-progress-table" class="table-scroll" hidden>
+                  <table class="openings progress-table" aria-labelledby="report-progress-title">
+                    <thead>
+                      <tr>
+                        <th scope="col">Semaine du</th>
+                        <th scope="col" class="number">Parties</th>
+                        <th scope="col" class="number">Précision</th>
+                        <th scope="col" class="number">Gaffes par partie</th>
+                      </tr>
+                    </thead>
+                    <tbody id="report-progress-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="report-block">
+                <h3>Ouvertures les plus jouées</h3>
+                <table class="openings">
+                  <thead>
+                    <tr>
+                      <th scope="col">Ouverture</th>
+                      <th scope="col" class="number">Parties</th>
+                      <th scope="col" class="number">Victoires</th>
+                    </tr>
+                  </thead>
+                  <tbody id="report-openings"></tbody>
+                </table>
+              </div>
+
+              <div class="report-block">
+                <h3 id="report-lost-title"></h3>
+                <ul id="report-lost" class="phases"></ul>
+              </div>
+
+              <div class="report-block">
+                <h3>Fin de pendule</h3>
+                <p id="report-clock"></p>
+              </div>
+
+              <p class="hint">
+                Chiffres calculés sur vos parties analysées ici, avec un moteur allégé : la précision n'est pas celle affichée par
+                chess.com.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <div data-view="parties" hidden>
+          <section id="games" class="panel" aria-labelledby="games-title" hidden>
+            <h2 id="games-title">Mes parties</h2>
+
+            <div id="game-picker">
+              <p class="hint">Choisissez une partie : chaque coup des deux camps reçoit un avis, avec le coup proposé par le moteur et le temps passé.</p>
+              <div class="game-filters" role="group" aria-label="Filtrer les parties">
+                <label class="filter-field" for="game-filter-result">Résultat
+                  <select id="game-filter-result">
+                    <option value="">Tous</option>
+                    <option value="win">Victoires</option>
+                    <option value="draw">Nulles</option>
+                    <option value="loss">Défaites</option>
+                  </select>
+                </label>
+                <label class="filter-field" for="game-filter-time">Cadence
+                  <select id="game-filter-time">
+                    <option value="">Toutes</option>
+                    <option value="bullet">Bullet</option>
+                    <option value="blitz">Blitz</option>
+                    <option value="rapid">Rapide</option>
+                  </select>
+                </label>
+                <label class="filter-field" for="game-filter-color">Couleur
+                  <select id="game-filter-color">
+                    <option value="">Les deux</option>
+                    <option value="white">Blancs</option>
+                    <option value="black">Noirs</option>
+                  </select>
+                </label>
+                <label class="filter-field" for="game-filter-opponent">Adversaire
+                  <input id="game-filter-opponent" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                </label>
+              </div>
+              <div class="game-list-head">
+                <p id="game-count" class="counts" role="status"></p>
+                <button id="game-filter-clear" type="button" class="btn" hidden>Enlever les filtres</button>
+              </div>
+              <ul id="game-list" class="game-list"></ul>
+              <div id="game-pager" class="game-pager" role="group" aria-label="Pages" hidden>
+                <button id="game-newer" type="button" class="btn"><span aria-hidden="true">←</span> Plus récentes</button>
+                <p id="game-page" class="counts" aria-live="polite"></p>
+                <button id="game-older" type="button" class="btn">Plus anciennes <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+
+            <div id="review" class="review" hidden>
+              <div class="review-head">
+                <button id="review-back" type="button" class="btn"><span aria-hidden="true">←</span> Toutes les parties</button>
+                <h3 id="review-title"></h3>
+              </div>
+
+              <div id="review-progress" class="progress" hidden>
+                <label for="review-progress-bar" id="review-progress-label">Analyse de la partie</label>
+                <progress id="review-progress-bar" max="1" value="0"></progress>
+                <button id="review-cancel" type="button" class="btn">Annuler</button>
+              </div>
+              <p id="review-status" class="status" role="status" aria-live="polite"></p>
+
+              <div id="review-body" class="review-body" hidden>
+                <table class="review-summary">
+                  <caption class="sr-only">Résumé : précision et avis sur les coups de chaque joueur</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Avis</th>
+                      <th scope="col" id="review-white-name" class="number"></th>
+                      <th scope="col" id="review-black-name" class="number"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="review-summary"></tbody>
+                </table>
+
+                <div class="review-main">
+                  <div class="review-board-area">
+                    <div class="board-wrap">
+                      <div class="review-board-row">
+                        <div class="review-evalbar" aria-hidden="true"><div id="review-evalbar-fill" class="review-evalbar-fill"></div></div>
+                        <div id="review-board" class="board" role="group" aria-label="Échiquier de la revue" aria-describedby="review-board-help"></div>
+                      </div>
+                      <div id="review-explore-panel" class="explore-panel" hidden>
+                        <p id="review-explore-mode" class="hint"></p>
+                        <div class="explore-nav">
+                          <button id="review-explore-prev" type="button" class="btn"><span aria-hidden="true">←</span> Coup précédent</button>
+                          <button id="review-explore-next" type="button" class="btn">Coup suivant <span aria-hidden="true">→</span></button>
+                        </div>
+                        <p id="review-explore-step" aria-live="polite"></p>
+                        <div class="eval-bar" aria-hidden="true"><div id="review-explore-eval-fill" class="eval-fill"></div></div>
+                        <p id="review-explore-eval" aria-live="polite"></p>
+                      </div>
+                      <p id="review-board-help" class="sr-only">
+                        Jouer une pièce sur ce plateau ouvre l'exploration depuis la position affichée. Au clavier : flèches pour changer de
+                        case, Entrée pour choisir.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="review-side">
+                    <p id="review-comment" class="feedback" aria-live="polite"></p>
+                    <div class="review-nav" role="group" aria-label="Se déplacer dans la partie">
+                      <button id="review-first" type="button" class="btn">Début</button>
+                      <button id="review-prev" type="button" class="btn"><span aria-hidden="true">←</span> Précédent</button>
+                      <button id="review-next" type="button" class="btn">Suivant <span aria-hidden="true">→</span></button>
+                      <button id="review-last" type="button" class="btn">Fin</button>
+                    </div>
+                    <div class="actions">
+                      <button id="review-explore" type="button" class="btn">Explorer depuis ce coup</button>
+                      <button id="review-explore-exit" type="button" class="btn" hidden>Revenir à la revue</button>
+                    </div>
+                    <ol id="review-moves" class="review-moves" aria-label="Coups de la partie"></ol>
+                  </div>
+                </div>
+
+                <div class="report-block">
+                  <h4>Évaluation au fil de la partie</h4>
+                  <svg id="review-eval-chart" class="review-chart" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                  <p class="hint">
+                    Zone claire : chances des blancs. Traits : gaffes, erreurs, occasions manquées et coups brillants. Cliquez pour aller
+                    au coup (la liste des coups fait de même au clavier).
+                  </p>
+                </div>
+
+                <div class="report-block">
+                  <h4>Temps par coup</h4>
+                  <svg id="review-time-chart" class="review-chart time-chart" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                  <p class="hint">Barres vers le haut : blancs ; vers le bas : noirs. Rouge (barre et colonne teintée) : joué sous 10 s à la pendule. Ambre : coup long.</p>
+                  <p id="review-time-text"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
 
       <footer class="footer">

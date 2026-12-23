@@ -55,7 +55,7 @@ export function describeCounts(puzzles: readonly Puzzle[], dueCount: number): st
 
 export function describeEmpty(puzzles: readonly Puzzle[], now: number): string {
   if (puzzles.length === 0) {
-    return "Aucun problème pour l'instant. Donnez votre pseudo chess.com ci-dessous : chaque gaffe de vos parties deviendra un problème.";
+    return "Aucun problème pour l'instant. Donnez votre pseudo chess.com ci-dessus : chaque gaffe de vos parties deviendra un problème.";
   }
   const nextDue = nextDueAt(puzzles, now);
   const nextText = nextDue === null ? "" : ` Prochaine révision ${describeDelay(nextDue, now)}.`;

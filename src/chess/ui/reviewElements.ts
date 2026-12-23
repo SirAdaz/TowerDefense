@@ -4,7 +4,6 @@ import { requireElement } from "../../shared/dom.ts";
 export interface ReviewElements {
   readonly section: HTMLElement;
   readonly picker: HTMLElement;
-  readonly list: HTMLElement;
   readonly review: HTMLElement;
   readonly back: HTMLButtonElement;
   readonly title: HTMLElement;
@@ -44,7 +43,6 @@ export function collectReviewElements(): ReviewElements {
   return {
     section: requireElement("games", HTMLElement),
     picker: requireElement("game-picker", HTMLElement),
-    list: requireElement("game-list", HTMLElement),
     review: requireElement("review", HTMLElement),
     back: requireElement("review-back", HTMLButtonElement),
     title: requireElement("review-title", HTMLElement),

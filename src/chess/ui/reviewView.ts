@@ -11,7 +11,8 @@ import { createBoard } from "./board.ts";
 import type { BoardPosition, BoardView } from "./board.ts";
 import { createExploreView, isKeyForZone } from "./exploreView.ts";
 import type { ExploreView } from "./exploreView.ts";
-import { describeGameTitle, renderGameList } from "./gameList.ts";
+import { createGameList, describeGameTitle } from "./gameList.ts";
+import type { GameList } from "./gameList.ts";
 import { askPromotion, playUci } from "./puzzleText.ts";
 import { describeTime, indexFromPointer, renderEvalChart, renderTimeChart } from "./reviewCharts.ts";
 import { collectReviewElements } from "./reviewElements.ts";
@@ -38,6 +39,7 @@ interface Reviewer {
   readonly elements: ReviewElements;
   readonly board: BoardView;
   readonly explore: ExploreView;
+  readonly gameList: GameList;
   game: AnalysedGame | null;
   review: GameReviewData | null;
   /** Position affichée : 0 = départ, n = après le n-ième demi-coup. */
@@ -211,11 +213,12 @@ async function openGame(reviewer: Reviewer, game: AnalysedGame): Promise<void> {
 function closeGame(reviewer: Reviewer): void {
   reviewer.abortController?.abort();
   leaveExplore(reviewer);
+  const closedId = reviewer.game?.id ?? null;
   reviewer.game = null;
   reviewer.review = null;
   reviewer.elements.review.hidden = true;
   reviewer.elements.picker.hidden = false;
-  reviewer.elements.list.querySelector<HTMLButtonElement>("button")?.focus();
+  reviewer.gameList.focusGame(closedId);
 }
 
 function attachControls(reviewer: Reviewer): void {
@@ -274,15 +277,16 @@ export function createReviewView(options: ReviewViewOptions): ReviewView {
     choosePromotion: () => askPromotion(promotionDialog),
   });
   const explore = createExploreView({ board, sound: options.sound, engine: options.engine, prefix: "review-explore", root: elements.review });
-  const reviewer: Reviewer = { options, elements, board, explore, game: null, review: null, index: 0, abortController: null };
+  const gameList = createGameList((game) => {
+    void openGame(reviewer, game);
+  });
+  const reviewer: Reviewer = { options, elements, board, explore, gameList, game: null, review: null, index: 0, abortController: null };
   attachControls(reviewer);
   return {
     setGames: (games) => {
       const reviewable = games.filter((game) => game.moves.length > 0);
       elements.section.hidden = reviewable.length === 0;
-      renderGameList(elements.list, reviewable, (game) => {
-        void openGame(reviewer, game);
-      });
+      gameList.setGames(reviewable);
     },
   };
 }
