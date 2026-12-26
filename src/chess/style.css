@@ -1407,6 +1407,16 @@ progress::-moz-progress-bar {
   padding-block: 12px;
 }
 
+.cadence-field {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.cadence-field select {
+  flex: 0 1 260px;
+  min-width: 0;
+}
+
 .page-nav,
 .drill-nav {
   display: flex;
