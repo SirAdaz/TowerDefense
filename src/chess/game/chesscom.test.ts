@@ -103,6 +103,14 @@ describe("choosing the games of a pass", () => {
     expect(selection.selected.some((game) => analysedIds.has(game.id) || game.endTime <= 1005)).toBe(false);
   });
 
+  it("completes the latest games when only a few are known", () => {
+    const selection = selectGamesToAnalyse(games, new Set(["game-29"]), 1029);
+    expect(selection.selected).toHaveLength(19);
+    expect(selection.selected[0]?.id).toBe("game-28");
+    expect(selection.selected[18]?.id).toBe("game-10");
+    expect(selection.remainingCount).toBe(0);
+  });
+
   it("selects nothing when everything is analysed", () => {
     const selection = selectGamesToAnalyse(games.slice(0, 3), new Set(["game-0", "game-1", "game-2"]), 1000);
     expect(selection).toEqual({ selected: [], remainingCount: 0 });

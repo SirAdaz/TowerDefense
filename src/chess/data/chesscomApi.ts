@@ -1,5 +1,7 @@
 import { GAMES_PER_PASS, archivesUrl, monthArchiveUrl, parseArchiveGames, parseArchiveList, selectGamesToAnalyse } from "../game/chesscom.ts";
 import type { GameSelection } from "../game/chesscom.ts";
+import { matchesCadence } from "../game/cadence.ts";
+import type { Cadence } from "../game/cadence.ts";
 import type { RawGame } from "../game/types.ts";
 
 /** Pourquoi la lecture des parties a échoué : chaque cas a son message pour le joueur. */
@@ -48,27 +50,31 @@ async function fetchJson(url: string, signal: AbortSignal): Promise<unknown> {
   }
 }
 
+/** Ce que l'on cherche : les parties d'un joueur dans une cadence, et ce qui en est déjà connu. */
+export interface GameQuery {
+  readonly username: string;
+  readonly cadence: Cadence;
+  readonly analysedIds: ReadonlySet<string>;
+  /** Plus ancienne partie connue dans cette cadence ; `null` à la première analyse. */
+  readonly sinceEndTime: number | null;
+}
+
 function hasReachedHistory(games: readonly RawGame[], sinceEndTime: number | null): boolean {
-  if (sinceEndTime === null) {
-    return games.length >= GAMES_PER_PASS;
-  }
-  return games.some((game) => game.endTime <= sinceEndTime);
+  const hasFullPass = games.length >= GAMES_PER_PASS;
+  return hasFullPass && (sinceEndTime === null || games.some((game) => game.endTime <= sinceEndTime));
 }
 
 /**
  * Parties à analyser pour ce joueur : remonte les archives mensuelles une à une (les requêtes en
  * parallèle déclenchent la limite de débit du site) et s'arrête dès qu'elle rejoint ce qui est connu.
  */
-export async function fetchGamesToAnalyse(
-  username: string,
-  analysedIds: ReadonlySet<string>,
-  sinceEndTime: number | null,
-  signal: AbortSignal,
-): Promise<GameSelection> {
+export async function fetchGamesToAnalyse(query: GameQuery, signal: AbortSignal): Promise<GameSelection> {
+  const { username, cadence, analysedIds, sinceEndTime } = query;
   const archiveUrls = parseArchiveList(await fetchJson(archivesUrl(username), signal), username);
   const games: RawGame[] = [];
   for (const archiveUrl of archiveUrls.slice(0, MAX_ARCHIVE_MONTHS)) {
-    games.push(...parseArchiveGames(await fetchJson(archiveUrl, signal), username));
+    const monthGames = parseArchiveGames(await fetchJson(archiveUrl, signal), username);
+    games.push(...monthGames.filter((game) => matchesCadence(game, cadence)));
     if (hasReachedHistory(games, sinceEndTime)) {
       break;
     }

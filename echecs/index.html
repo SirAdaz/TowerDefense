@@ -21,6 +21,16 @@
         <section class="panel account-panel" aria-labelledby="account-title">
           <h2 id="account-title" class="sr-only">Compte et analyse</h2>
 
+          <div class="level-field cadence-field">
+            <label for="cadence">Parties à analyser</label>
+            <select id="cadence">
+              <option value="all">Toutes les cadences</option>
+              <option value="rapid">Rapide (10 min et plus)</option>
+              <option value="blitz">Blitz (3 à 9 min)</option>
+              <option value="bullet">Bullet (moins de 3 min)</option>
+            </select>
+          </div>
+
           <form id="username-form" class="username-form" novalidate>
             <label for="username">Pseudo chess.com</label>
             <div class="field-row">
