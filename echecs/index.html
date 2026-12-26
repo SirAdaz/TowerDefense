@@ -52,6 +52,16 @@
             </div>
           </div>
 
+          <div class="level-field cadence-field">
+            <label for="cadence">Parties à analyser</label>
+            <select id="cadence">
+              <option value="all">Toutes les cadences</option>
+              <option value="rapid">Rapide (10 min et plus)</option>
+              <option value="blitz">Blitz (3 à 9 min)</option>
+              <option value="bullet">Bullet (moins de 3 min)</option>
+            </select>
+          </div>
+
           <div id="progress" class="progress" hidden>
             <label for="progress-bar" id="progress-label">Analyse en cours</label>
             <progress id="progress-bar" max="1" value="0"></progress>

@@ -18,7 +18,8 @@ Source de vérité des chiffres : les constantes de `src/chess/game/` et de `src
 
 - API publique de chess.com : liste des archives du joueur, puis les archives mensuelles, de la plus récente à la plus ancienne, trois mois au plus (`MAX_ARCHIVE_MONTHS`), une requête à la fois.
 - Gardées : échecs classiques (`rules: chess`) en bullet, blitz ou rapide. Écartées : parties par correspondance, variantes, parties de moins de 10 demi-coups (`MIN_PLIES`).
-- Première visite : les 20 parties les plus récentes (`GAMES_PER_PASS`). Ensuite : les parties jamais analysées et jouées après la plus ancienne partie connue, 20 par passe, les plus récentes d'abord. L'historique d'avant la première visite n'est jamais analysé.
+- Première visite : les 20 parties les plus récentes (`GAMES_PER_PASS`). Ensuite : les parties jamais analysées, parmi les 20 dernières ou jouées après la plus ancienne partie connue, 20 par passe, les plus récentes d'abord. L'historique plus ancien n'est jamais analysé.
+- Choix de la cadence (`cadence.ts`) : toutes, rapide, blitz ou bullet, gardé dans le navigateur. Les 20 parties et la plus ancienne partie connue se comptent alors dans cette cadence seule : les parties lentes ne sont plus noyées sous les rapides.
 - Erreurs dites au joueur : pseudo inconnu (404), limite de débit (429), réseau, réponse inattendue.
 
 ## Analyse

@@ -123,9 +123,10 @@ export interface GameSelection {
 }
 
 /**
- * Choisit les parties d'une passe : celles jamais analysées et jouées après `sinceEndTime` (la plus
- * ancienne partie de la toute première passe ; `null` à la première visite), les plus récentes
- * d'abord, `limit` au plus. On n'analyse donc jamais l'historique d'avant la première visite.
+ * Choisit les parties d'une passe : celles jamais analysées, parmi les `limit` dernières ou jouées
+ * après `sinceEndTime` (la plus ancienne partie connue ; `null` à la première visite), les plus
+ * récentes d'abord, `limit` au plus. Les `limit` dernières comptent toujours : après une analyse
+ * toutes cadences, choisir une cadence peu jouée doit remonter plus loin que la première visite.
  */
 export function selectGamesToAnalyse(
   games: readonly RawGame[],
@@ -133,11 +134,10 @@ export function selectGamesToAnalyse(
   sinceEndTime: number | null,
   limit: number = GAMES_PER_PASS,
 ): GameSelection {
-  const fresh = games
-    .filter((game) => !analysedIds.has(game.id))
-    .filter((game) => sinceEndTime === null || game.endTime > sinceEndTime)
-    .sort((a, b) => b.endTime - a.endTime);
+  const fresh = [...games]
+    .sort((a, b) => b.endTime - a.endTime)
+    .filter((game, rank) => rank < limit || (sinceEndTime !== null && game.endTime > sinceEndTime))
+    .filter((game) => !analysedIds.has(game.id));
   const selected = fresh.slice(0, limit);
-  const remainingCount = sinceEndTime === null ? 0 : fresh.length - selected.length;
-  return { selected, remainingCount };
+  return { selected, remainingCount: fresh.length - selected.length };
 }

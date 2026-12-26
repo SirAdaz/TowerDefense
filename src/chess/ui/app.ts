@@ -6,10 +6,13 @@ import { ChessComError, fetchGamesToAnalyse, isAbortError } from "../data/chessc
 import { startEngine } from "../data/engine.ts";
 import { createExploreEngine } from "../data/exploreEngine.ts";
 import type { ChessStore } from "../data/store.ts";
+import { historyStart, matchesCadence } from "../game/cadence.ts";
 import { normalizeUsername } from "../game/chesscom.ts";
 import { detectTheme } from "../game/themes.ts";
 import type { TacticTheme } from "../game/themes.ts";
 import type { Puzzle } from "../game/types.ts";
+import { createCadenceSelect } from "./cadenceSelect.ts";
+import type { CadenceSelect } from "./cadenceSelect.ts";
 import { createDrillViews } from "./drillViews.ts";
 import type { DrillViews } from "./drillViews.ts";
 import { countSolved, forgetUsername, loadUsername, saveSolvedCount, saveUsername } from "../game/summary.ts";
@@ -46,6 +49,7 @@ interface App {
   readonly elements: Elements;
   readonly keyValueStore: KeyValueStore;
   readonly store: ChessStore;
+  readonly cadenceSelect: CadenceSelect;
   readonly puzzleView: PuzzleView;
   readonly reportView: ReportView;
   readonly themeView: ThemeView;
@@ -101,6 +105,7 @@ function setBusy(app: App, isBusy: boolean): void {
   app.elements.progress.hidden = !isBusy;
   app.elements.sync.disabled = isBusy;
   app.elements.forget.disabled = isBusy;
+  app.cadenceSelect.setDisabled(isBusy);
 }
 
 function describeFailure(error: unknown): string {
@@ -134,11 +139,12 @@ function createProgressReporter(app: App): (progress: AnalysisProgress) => void 
 async function analyseNewGames(app: App, username: string, signal: AbortSignal): Promise<string> {
   const knownGames = await app.store.listGames(username);
   const analysedIds = new Set(knownGames.map((game) => game.id));
-  const sinceEndTime = knownGames.length === 0 ? null : Math.min(...knownGames.map((game) => game.endTime));
+  const cadence = app.cadenceSelect.current();
+  const sinceEndTime = historyStart(knownGames, cadence);
   setText(app.elements.status, TEXTS.fetching);
-  const selection = await fetchGamesToAnalyse(username, analysedIds, sinceEndTime, signal);
+  const selection = await fetchGamesToAnalyse({ username, cadence, analysedIds, sinceEndTime }, signal);
   if (selection.selected.length === 0) {
-    return knownGames.length === 0 ? TEXTS.noGames : TEXTS.upToDate;
+    return (knownGames.some((game) => matchesCadence(game, cadence)) ? TEXTS.upToDate : TEXTS.noGames)(cadence);
   }
   setText(app.elements.status, "");
   setBusy(app, true);
@@ -229,6 +235,7 @@ export function startApp(keyValueStore: KeyValueStore, store: ChessStore): void 
     elements: collectElements(),
     keyValueStore,
     store,
+    cadenceSelect: createCadenceSelect(keyValueStore),
     username: loadUsername(keyValueStore),
     abortController: null,
     pageNav: createPageNav(),
