@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import packageJson from "./package.json" with { type: "json" };
 
 /** Une page par dossier (chemins relatifs à la racine du projet) : l'accueil à la racine, chaque jeu dans le sien. */
 const PAGES = {
@@ -13,6 +14,8 @@ const PAGES = {
 export default defineConfig({
   base: "/",
   appType: "mpa",
+  // Version affichée en pied de page (package.json, montée à chaque fusion).
+  plugins: [{ name: "app-version", transformIndexHtml: (html) => html.replaceAll("%APP_VERSION%", packageJson.version) }],
   server: { host: "0.0.0.0", port: 5180, strictPort: true },
   preview: { host: "0.0.0.0", port: 5180, strictPort: true },
   // assetsInlineLimit 0 : la police reste un fichier (la CSP de prod refuse les polices en data:).
