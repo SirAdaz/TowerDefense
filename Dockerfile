@@ -2,7 +2,7 @@
 # - `dev`   : Node, serveur Vite (docker-compose.yml, service `app`).
 # - `build` : `npm run build` -> dist/.
 # - `prod`  : nginx qui sert dist/, aucun Node en production.
-FROM node:26.15.0-alpine AS dev
+FROM node:26.15.1-alpine AS dev
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
